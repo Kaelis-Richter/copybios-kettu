@@ -1,0 +1,14 @@
+{
+  "name": "CopyBios Kettu",
+  "description": "Selecciona y copia el texto de las biografías de perfil con una pulsación larga.",
+  "authors": [
+    {
+      "name": "CopyBios Kettu contributors"
+    }
+  ],
+  "main": "index.js",
+  "vendetta": {
+    "icon": "CopyIcon"
+  },
+  "hash": "4faa859195388cfcc806ebf59b0329ad32cef2597d293262a95f0a879083ddaf"
+}

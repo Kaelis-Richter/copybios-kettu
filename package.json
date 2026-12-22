@@ -1,0 +1,25 @@
+{
+  "name": "copybios-kettu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plugin independiente para Kettu 1.4.3 que permite seleccionar y copiar biografías de perfil.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && tsx --test tests/*.test.ts tests/*.test.tsx",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.2.10",
+    "@types/react-test-renderer": "19.3.1",
+    "esbuild": "0.27.2",
+    "react": "19.2.3",
+    "react-test-renderer": "19.2.3",
+    "rollup": "4.71.1",
+    "rollup-plugin-esbuild": "6.2.1",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  }
+}

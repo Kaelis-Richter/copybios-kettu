@@ -1,0 +1,13 @@
+{
+  "name": "CopyBios Kettu",
+  "description": "Selecciona y copia el texto de las biografías de perfil con una pulsación larga.",
+  "authors": [
+    {
+      "name": "CopyBios Kettu contributors"
+    }
+  ],
+  "main": "src/index.tsx",
+  "vendetta": {
+    "icon": "CopyIcon"
+  }
+}

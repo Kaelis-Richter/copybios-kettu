@@ -4,7 +4,9 @@ Plugin independiente para **Kettu 1.4.3** que permite seleccionar y copiar el te
 
 - **Objetivo verificado estáticamente:** Kettu 1.4.3 · Discord 349.9 (349009) · KettuXposed 1.4.2 · React 19.2.3 · React Native 0.86.0 · ARM64 · Android 13 (API 33).
 - **Estado:** código, build de producción y pruebas locales completados. **No se ha probado en un dispositivo Android real** (ver [docs/TESTING.md](docs/TESTING.md)).
-- **Paquete instalable:** [`dist/CopyBiosKettu/`](dist/CopyBiosKettu) (`manifest.json` + `index.js`). No se publica ninguna URL pública; Kettu solo instala plugins introduciendo una URL, así que debes alojar esa carpeta (ver [docs/INSTALLATION.md](docs/INSTALLATION.md)).
+- **URL de instalación en Kettu:** `https://kaelis-richter.github.io/copybios-kettu/` (GitHub Pages, rama `gh-pages`).
+- **Repositorio:** https://github.com/Kaelis-Richter/copybios-kettu
+- **Paquete instalable:** [`dist/CopyBiosKettu/`](dist/CopyBiosKettu) (`manifest.json` + `index.js`).
 
 ## Qué hace
 
@@ -31,11 +33,12 @@ dist/CopyBiosKettu/
 └── manifest.json  # manifest legacy con main y hash SHA-256
 ```
 
-1. Aloja el contenido de `dist/CopyBiosKettu/` en un servidor estático accesible por el dispositivo, de modo que `https://tu-dominio.example/CopyBiosKettu/manifest.json` e `.../index.js` existan.
-2. En Kettu: Ajustes → Plugins → instalar plugin → introduce la URL con barra final (`https://tu-dominio.example/CopyBiosKettu/`).
-3. Activa el plugin; el icono y la página de ajustes aparecerán en su tarjeta.
+1. Abre Kettu → Ajustes → Plugins.
+2. Instala un plugin mediante la URL con barra final:
+   `https://kaelis-richter.github.io/copybios-kettu/`
+3. Confirma la instalación (Kettu 1.4.3 pide confirmación para URLs que no usan su proxy, salvo con ajustes de desarrollador) y activa el plugin.
 
-No hay ninguna URL pública publicada por este proyecto. La URL anterior es solo una plantilla. Más detalle en [docs/INSTALLATION.md](docs/INSTALLATION.md).
+Los archivos publicados son `https://kaelis-richter.github.io/copybios-kettu/manifest.json` y `.../index.js`, servidos desde la rama `gh-pages` del repositorio. Si prefieres tu propio alojamiento, sube el contenido de `dist/CopyBiosKettu/` a cualquier servidor estático y usa esa URL con barra final. Más detalle en [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
 ## Ajustes y diagnóstico
 

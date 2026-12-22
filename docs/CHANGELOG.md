@@ -19,7 +19,8 @@ Versión inicial de **CopyBios Kettu**, plugin independiente para Kettu 1.4.3 / 
 
 - Bundle IIFE con formato de `vd-plugins` (Rollup + esbuild, `react` → `window.React`, `react-native` → `vendetta.metro.common.ReactNative`, `@vendetta*` → `vendetta.*`), evaluable por `VdPluginManager.evalPlugin` de Kettu.
 - Manifiesto legacy (`name`, `description`, `authors`, `main: "index.js"`, `hash` SHA-256, `vendetta.icon: "CopyIcon"`).
-- Paquete listo para alojar en `dist/CopyBiosKettu/`; sin URL pública publicada.
+- Repositorio público: https://github.com/Kaelis-Richter/copybios-kettu.
+- Paquete instalable en `dist/CopyBiosKettu/` y publicado en GitHub Pages (rama `gh-pages`): `https://kaelis-richter.github.io/copybios-kettu/`.
 
 ### Pruebas
 

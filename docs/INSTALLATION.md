@@ -3,8 +3,8 @@
 ## Requisitos
 
 - Dispositivo Android 13 (API 33) ARM64 con Discord 349.9 (349009) y Kettu 1.4.3 (en el entorno objetivo, cargado mediante KettuXposed 1.4.2).
-- Node.js y npm solo para construir desde el código fuente (probado con Node 26.13.1 / npm 11.20.0). El paquete ya está construido en `dist/CopyBiosKettu/`.
-- Un alojamiento estático accesible desde el dispositivo: **Kettu 1.4.3 instala plugins únicamente desde una URL**, no desde un archivo local.
+- Acceso a la URL publicada o, para construir desde el código fuente, Node.js y npm (probado con Node 26.13.1 / npm 11.20.0). El paquete ya está construido en `dist/CopyBiosKettu/`.
+- **Kettu 1.4.3 instala plugins únicamente desde una URL**, no desde un archivo local.
 
 ## Construir desde el código fuente
 
@@ -25,30 +25,29 @@ dist/CopyBiosKettu/
 
 `manifest.json` en la raíz del proyecto es el manifiesto fuente (`main: "src/index.tsx"`). El build lo transforma: cambia `main` a `"index.js"` y añade `hash` (SHA-256 del `index.js` generado).
 
-## Alojar el paquete
+## URL publicada
+
+- **Instalación en Kettu:** `https://kaelis-richter.github.io/copybios-kettu/`
+- **Repositorio:** https://github.com/Kaelis-Richter/copybios-kettu
+- **Rama de publicación:** `gh-pages` (contiene `manifest.json` e `index.js` en la raíz; GitHub Pages sirve esa rama).
 
 Kettu descarga:
 
-- `<URL>/manifest.json`
-- `<URL>/index.js` (cuando no hay copia previa o cambia `manifest.hash`)
+- `https://kaelis-richter.github.io/copybios-kettu/manifest.json`
+- `https://kaelis-richter.github.io/copybios-kettu/index.js` (cuando no hay copia previa o cambia `manifest.hash`)
 
-Por tanto, `manifest.json` e `index.js` deben estar en la misma carpeta pública. Ejemplos de alojamiento: GitHub Pages, GitLab Pages, Cloudflare Pages, Netlify o cualquier servidor web estático con HTTPS. Kettu usa `safeFetch` con `cache: "no-store"`; no se necesitan cabeceras especiales.
+Verificado el 2026-12-22: ambas URLs responden `200` y el SHA-256 de `index.js` publicado coincide con `dist/CopyBiosKettu/index.js` (`4faa859195388cfcc806ebf59b0329ad32cef2597d293262a95f0a879083ddaf`).
 
-Ejemplo de URL (plantilla, **no publicada por este proyecto**):
+## Alojamiento propio (alternativa)
 
-```text
-https://tu-dominio.example/CopyBiosKettu/
-```
-
-La barra final es recomendable; Kettu la añade automáticamente si falta. **No hay una URL pública lista para usar**: este proyecto no publica el plugin en ningún hosting.
+`manifest.json` e `index.js` deben estar en la misma carpeta pública. Sirve cualquier servidor estático con HTTPS (GitHub Pages, GitLab Pages, Cloudflare Pages, Netlify, etc.). Kettu usa `safeFetch` con `cache: "no-store"`; no se necesitan cabeceras especiales. Sube el contenido de `dist/CopyBiosKettu/` y usa esa URL con barra final.
 
 ## Instalar en Kettu
 
-1. Copia el contenido de `dist/CopyBiosKettu/` a tu alojamiento estático.
-2. Abre Kettu → Ajustes → Plugins.
-3. Pulsa la acción para instalar un plugin e introduce la URL con barra final.
-4. Confirma la instalación. En Kettu 1.4.3, las URLs que no usan su proxy piden confirmación salvo que estén activados los ajustes de desarrollador.
-5. Activa el plugin si no queda activado tras instalarlo.
+1. Abre Kettu → Ajustes → Plugins.
+2. Pulsa la acción para instalar un plugin e introduce `https://kaelis-richter.github.io/copybios-kettu/` (con barra final).
+3. Confirma la instalación. En Kettu 1.4.3, las URLs que no usan su proxy piden confirmación salvo que estén activados los ajustes de desarrollador.
+4. Activa el plugin si no queda activado tras instalarlo.
 
 La tarjeta del plugin muestra el nombre **CopyBios Kettu**, la descripción, el icono `CopyIcon` y el botón de ajustes (llave inglesa). El identificador interno del plugin es la URL completa con barra final.
 
@@ -64,7 +63,7 @@ Si el diagnóstico se queda en `Buscando BioText…`, abre un perfil para forzar
 
 ## Actualizar
 
-- Vuelve a construir (`npm run build` sube el `hash` al cambiar el bundle) y reemplaza `manifest.json` e `index.js` en el mismo alojamiento.
+- Para publicar una actualización en GitHub Pages: vuelve a construir (`npm run build` sube el `hash` al cambiar el bundle), sustituye `manifest.json` e `index.js` en la rama `gh-pages` y haz push. No hace falta tocar la rama `main` para publicar.
 - En Kettu, actualiza/recarga el plugin para que `fetchPlugin` detecte el nuevo `hash` y descargue `index.js`.
 - Reinstalar la misma URL con `installPlugin` no funciona (`Plugin already installed`): para una instalación limpia, elimina el plugin y vuelve a instalarlo, o usa una URL distinta.
 
@@ -75,6 +74,5 @@ Si el diagnóstico se queda en `Buscando BioText…`, abre un perfil para forzar
 
 ## Limitaciones de instalación
 
-- No se incluye URL pública; el alojamiento corre a cargo del usuario.
-- Las pruebas locales no cubren la instalación real desde una URL ni el dispositivo Android; consulta la lista de verificación manual en [TESTING.md](TESTING.md).
+- Las pruebas locales no cubren la instalación real desde la URL publicada ni el dispositivo Android; consulta la lista de verificación manual en [TESTING.md](TESTING.md).
 - Solo se admite el flujo legacy de Kettu 1.4.3; el paquete no es un plugin Bunny spec 3.
